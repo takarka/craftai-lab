@@ -22,6 +22,7 @@ import '../domain/course_models.dart';
 import '../domain/course_topic.dart';
 import 'course_strings.dart';
 import 'course_character.dart';
+import 'transfer_review_panel.dart';
 
 class LessonPlayerPage extends ConsumerStatefulWidget {
   const LessonPlayerPage({
@@ -429,6 +430,45 @@ class _LessonPlayerPageState extends ConsumerState<LessonPlayerPage> {
         Text(level.practiceTask, style: BuilderType.body),
         const SizedBox(height: 16),
 
+        if (level.topic == CourseTopic.transfer)
+          _buildTransferPractice(level, cs)
+        else
+          _buildStandardPractice(level, cs),
+      ],
+    );
+  }
+
+  Widget _buildTransferPractice(CourseLevel level, CourseStrings cs) {
+    return BuilderCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(level.practiceExpectedAnswer, style: BuilderType.small),
+          if (!widget.readOnly) ...[
+            const SizedBox(height: 16),
+            TransferReviewPanel(
+              ownerId: widget.ownerId,
+              defaultPrompt: level.practiceDefaultInput,
+              openAgents: () => context.push('/agents'),
+              onPracticeReviewed: () {
+                if (!_practiceEvidenceMet) {
+                  setState(() => _practiceEvidenceMet = true);
+                }
+              },
+            ),
+          ] else ...[
+            const SizedBox(height: 8),
+            Text(level.practiceDefaultInput, style: BuilderType.body),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStandardPractice(CourseLevel level, CourseStrings cs) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
         if (level.id == 2) ...[
           BuilderCard(
             child: Column(
