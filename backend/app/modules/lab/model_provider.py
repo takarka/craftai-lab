@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import logging
 from dataclasses import dataclass, field
 from collections.abc import AsyncIterable, Awaitable, Callable
 from typing import Any, Protocol
@@ -9,6 +10,26 @@ import httpx
 
 from app.core.config import settings
 from app.core.errors import ApiError
+
+
+logger = logging.getLogger(__name__)
+
+# Persisted agents and Render slots can still refer to the retired ID. Resolve
+# only this known legacy alias before sending the request, not after a failure.
+# Both IDs are Google models; OpenRouter's account routing policies stay intact.
+RETIRED_OPENROUTER_MODELS = {
+    "google/gemini-2.5-flash": "google/gemini-3.5-flash-lite",
+}
+
+
+def _openrouter_upstream_error(status: int, model_id: str) -> ApiError:
+    # Do not log upstream bodies, auth headers or user content.
+    logger.warning("OpenRouter completion failed: status=%d model=%r", status, model_id)
+    return ApiError(
+        status_code=502,
+        code="provider.upstream-error",
+        message=f"Провайдер моделей вернул ошибку ({status}).",
+    )
 
 
 @dataclass(frozen=True)
@@ -99,8 +120,9 @@ class OpenRouterModelProvider:
                 message="Провайдер моделей (OpenRouter) не настроен.",
             )
 
+        upstream_model_id = RETIRED_OPENROUTER_MODELS.get(model_id, model_id)
         payload: dict[str, Any] = {
-            "model": model_id,
+            "model": upstream_model_id,
             "messages": messages,
             "stream": False,
         }
@@ -131,11 +153,7 @@ class OpenRouterModelProvider:
             ) from exc
 
         if resp.status_code >= 400:
-            raise ApiError(
-                status_code=502,
-                code="provider.upstream-error",
-                message=f"Провайдер моделей вернул ошибку ({resp.status_code}).",
-            )
+            raise _openrouter_upstream_error(resp.status_code, upstream_model_id)
 
         data = resp.json()
         choices = data.get("choices") or []
@@ -197,8 +215,9 @@ class OpenRouterModelProvider:
                 code="provider.not-configured",
                 message="Провайдер моделей (OpenRouter) не настроен.",
             )
+        upstream_model_id = RETIRED_OPENROUTER_MODELS.get(model_id, model_id)
         payload: dict[str, Any] = {
-            "model": model_id, "messages": messages, "stream": True,
+            "model": upstream_model_id, "messages": messages, "stream": True,
             "stream_options": {"include_usage": True},
         }
         if tools:
@@ -211,10 +230,7 @@ class OpenRouterModelProvider:
                     json=payload,
                 ) as response:
                     if response.status_code >= 400:
-                        raise ApiError(
-                            status_code=502, code="provider.upstream-error",
-                            message=f"Провайдер моделей вернул ошибку ({response.status_code}).",
-                        )
+                        raise _openrouter_upstream_error(response.status_code, upstream_model_id)
                     return await collect_stream(response.aiter_lines(), on_delta)
         except httpx.TimeoutException as error:
             raise ApiError(
