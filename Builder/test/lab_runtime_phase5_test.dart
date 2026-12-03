@@ -6,7 +6,7 @@ import 'package:builder/features/lab_runtime/presentation/lab_agent_chat_page.da
 import 'package:builder/features/lab_runtime/presentation/lab_agent_settings_page.dart';
 import 'package:builder/features/lab_runtime/presentation/lab_run_controller.dart';
 import 'package:builder/features/lab_runtime/presentation/lab_run_trace_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

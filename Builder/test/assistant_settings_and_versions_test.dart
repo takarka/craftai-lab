@@ -16,10 +16,12 @@ import 'package:builder/features/assistant/presentation/assistant_page.dart';
 import 'package:builder/features/assistant/presentation/assistant_settings_page.dart';
 import 'package:builder/features/assistant/presentation/assistant_versions_page.dart';
 import 'package:builder/features/assistant/presentation/local_data_settings_page.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 

@@ -8,7 +8,7 @@ import 'package:builder/features/skills/domain/skill_scenario.dart';
 import 'package:builder/features/skills/domain/skill_templates.dart';
 import 'package:builder/features/skills/domain/skills_repository.dart';
 import 'package:builder/features/skills/skills_providers.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

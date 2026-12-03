@@ -8,7 +8,7 @@ import 'package:builder/features/assistant/presentation/assistant_feature_gate.d
 import 'package:builder/features/course/domain/course_catalog.dart';
 import 'package:builder/features/course/course_providers.dart';
 import 'package:builder/features/session/session_repository.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

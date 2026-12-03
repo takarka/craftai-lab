@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../domain/lab_run_models.dart';
 import '../infrastructure/lab_runtime_api.dart';

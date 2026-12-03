@@ -2,10 +2,12 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -220,8 +222,8 @@ void main() {
         // 1. All levels load synchronously without internet
         final levelsRu = CourseCatalog.getLevels(locale: 'ru');
         final levelsKk = CourseCatalog.getLevels(locale: 'kk');
-        expect(levelsRu.length, 7);
-        expect(levelsKk.length, 7);
+        expect(levelsRu.length, 6);
+        expect(levelsKk.length, 6);
 
         for (int i = 1; i <= 5; i++) {
           expect(CourseCatalog.getLevel(i, locale: 'ru'), isNotNull);

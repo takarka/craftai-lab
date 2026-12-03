@@ -3,7 +3,7 @@ import 'package:builder/features/skills/domain/skill_templates.dart';
 import 'package:builder/features/skills/domain/skills_repository.dart';
 import 'package:builder/features/skills/presentation/skills_page.dart';
 import 'package:builder/features/skills/skills_providers.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,6 +16,7 @@ import 'package:builder/features/policy/policy_providers.dart';
 import 'package:builder/features/policy/infrastructure/persistent_policy_repository.dart';
 import 'package:builder/features/skills/domain/skill_preparation.dart';
 import 'package:builder/features/skills/presentation/skill_request_summary.dart';
+import 'package:material_ui/material_ui.dart';
 
 class _Repository implements SkillsRepository {
   SkillScenario? saved;

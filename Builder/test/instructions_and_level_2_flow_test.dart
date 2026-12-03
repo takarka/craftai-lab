@@ -18,10 +18,12 @@ import 'package:builder/features/instructions/infrastructure/persistent_instruct
 import 'package:builder/features/instructions/presentation/instructions_page.dart';
 import 'package:builder/features/models/model_providers.dart';
 import 'package:builder/features/models/domain/model_catalog.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 

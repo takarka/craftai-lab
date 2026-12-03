@@ -10,7 +10,7 @@ import 'package:builder/features/lab_runtime/presentation/lab_agent_settings_pag
 import 'package:builder/features/lab_runtime/presentation/lab_agent_workspace_page.dart';
 import 'package:builder/features/session/session_repository.dart';
 import 'package:builder/ui_kit/ui_kit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

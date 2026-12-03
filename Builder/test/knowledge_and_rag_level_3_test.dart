@@ -13,10 +13,12 @@ import 'package:builder/features/knowledge/infrastructure/persistent_knowledge_r
 import 'package:builder/features/knowledge/presentation/knowledge_page.dart';
 import 'package:builder/features/knowledge/presentation/knowledge_providers.dart';
 import 'package:builder/features/trace/domain/request_trace.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 

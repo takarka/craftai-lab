@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// PRD 0.2 §2 & LM06: 7-lesson configuration-driven Lab curriculum,
 /// 6-step lesson player (объяснение → прогноз → одно изменение → реальный запуск → сравнение → задание),

@@ -17,7 +17,7 @@ import 'package:builder/features/trace/domain/trace_analogy.dart';
 import 'package:builder/features/trace/infrastructure/persistent_trace_repository.dart';
 import 'package:builder/features/trace/presentation/trace_sheet.dart';
 import 'package:builder/features/trace/trace_providers.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;

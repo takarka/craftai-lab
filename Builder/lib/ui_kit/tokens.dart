@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// UK1: a shared vocabulary for every Builder component.
 abstract final class BuilderColors {

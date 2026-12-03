@@ -1,7 +1,7 @@
 import 'package:builder/features/course/course_providers.dart';
 import 'package:builder/features/course/domain/course_models.dart';
 import 'package:builder/features/course/presentation/lesson_access_gate.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
